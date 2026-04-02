@@ -3,11 +3,11 @@ set -e
 
 # Must be root
 if [[ $EUID -ne 0 ]]; then
-   echo "Error: This script must be run as root."
+   echo "Error: Este script debe ejecutarse como root."
    exit 1
 fi
 
-echo "Installing FirewallFalcon Manager..."
+echo "Instalando Onlycode Manager..."
 
 # URLs (IPv4 forced to avoid GitHub IPv6 issues)
 MENU_URL="https://raw.githubusercontent.com/firewallfalcons/FirewallFalcon-Manager/main/menu.sh"
@@ -17,7 +17,7 @@ SSHD_URL="https://raw.githubusercontent.com/firewallfalcons/FirewallFalcon-Manag
 wget -4 -q -O /usr/local/bin/menu "$MENU_URL"
 chmod +x /usr/local/bin/menu
 
-echo "Applying FirewallFalcon SSH configuration..."
+echo "Aplicando la configuración SSH de Onlycode..."
 
 SSHD_CONFIG="/etc/ssh/sshd_config"
 BACKUP="/etc/ssh/sshd_config.backup.$(date +%F-%H%M%S)"
@@ -31,13 +31,13 @@ chmod 600 "$SSHD_CONFIG"
 
 # Validate SSH config (silent)
 if ! sshd -t 2>/dev/null; then
-    echo "ERROR: SSH configuration is invalid!"
-    echo "Restoring previous configuration..."
+    echo "ERROR: la configuración SSH no es válida!"
+    echo "Restaurando la configuración anterior..."
     cp "$BACKUP" "$SSHD_CONFIG"
     exit 1
 fi
 
-echo "SSH configuration validated."
+echo "Configuración SSH validada."
 
 # Restart SSH quietly and safely
 restart_ssh() {
@@ -65,12 +65,12 @@ restart_ssh() {
 if restart_ssh; then
     echo "SSH service restarted."
 else
-    echo "WARNING: SSH restart not supported on this system."
-    echo "SSH config applied but service was not restarted automatically."
+    echo "ADVERTENCIA: El reinicio SSH no es compatible con este sistema."
+    echo "Se aplicó la configuración SSH pero el servicio no se reinició automáticamente."
 fi
 
 # Run FirewallFalcon setup
 bash /usr/local/bin/menu --install-setup
 
-echo "Installation complete!"
-echo "Type 'menu' to start."
+echo "Instalación completa!"
+echo "Teclea 'menu' para iniciar."
