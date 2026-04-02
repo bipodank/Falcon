@@ -103,9 +103,9 @@ check_environment() {
     # Mandatory Dependency Check (Added jq and curl)
     for cmd in bc jq curl wget; do
         if ! command -v $cmd &> /dev/null; then
-            echo -e "${C_YELLOW}⚠️ Warning: '$cmd' not found. Installing...${C_RESET}"
+            echo -e "${C_YELLOW}⚠️ Advertencia: '$cmd' no encontrado. Instalando...${C_RESET}"
             apt-get update > /dev/null 2>&1 && apt-get install -y $cmd || {
-                echo -e "${C_RED}❌ Error: Failed to install '$cmd'. Please install it manually.${C_RESET}"
+                echo -e "${C_RED}❌ Error: Error al instalar '$cmd'. Por favor instálelo manualmente.${C_RESET}"
                 exit 1
             }
         fi
@@ -189,9 +189,9 @@ delete_firewallfalcon_user_accounts() {
         killall -u "$username" -9 &>/dev/null
         if id "$username" &>/dev/null; then
             if userdel -r "$username" &>/dev/null; then
-                echo -e " ✅ System user '${C_YELLOW}$username${C_RESET}' deleted."
+                echo -e " ✅ Usuario del sistema '${C_YELLOW}$username${C_RESET}' eliminado."
             else
-                echo -e " ❌ Failed to delete system user '${C_YELLOW}$username${C_RESET}'."
+                echo -e " ❌ No se pudo eliminar el usuario del sistema '${C_YELLOW}$username${C_RESET}'."
             fi
         else
             echo -e " ℹ️ System user '${C_YELLOW}$username${C_RESET}' was already missing. Removing manager data only."
